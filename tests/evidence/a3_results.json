@@ -1,0 +1,54 @@
+{
+ "1": {
+  "ok": true,
+  "detail": "price=120.0, income=25.0, expenses=1, sliders=3"
+ },
+ "2": {
+  "ok": true,
+  "detail": "price=150.0, income=20.0, expenses=2, sliders=3"
+ },
+ "3": {
+  "ok": true,
+  "detail": "price=200.0, income=15.0, expenses=0, sliders=3"
+ },
+ "4": {
+  "ok": true,
+  "detail": "price=800.0, income=30.0, expenses=2, sliders=3"
+ },
+ "5": {
+  "ok": true,
+  "detail": "price=75.0, income=10.0, expenses=0, sliders=3"
+ },
+ "6": {
+  "ok": true,
+  "detail": "price=99.99, income=11.0, expenses=1, sliders=3"
+ },
+ "7": {
+  "ok": true,
+  "detail": "price=450.0, income=25.0, expenses=1, sliders=3"
+ },
+ "8": {
+  "ok": true,
+  "detail": "price=300.0, income=20.0, expenses=3, sliders=3"
+ },
+ "9": {
+  "ok": true,
+  "detail": "price=40.0, income=5.0, expenses=0, sliders=3"
+ },
+ "10": {
+  "ok": true,
+  "detail": "price=250.0, income=35.0, expenses=1, sliders=3"
+ },
+ "12": {
+  "ok": true,
+  "detail": "price=120.0, income=25.0, expenses=1, sliders=3"
+ },
+ "13": {
+  "ok": true,
+  "detail": "price=120.0, income=25.0, expenses=0, sliders=3"
+ },
+ "14": {
+  "ok": true,
+  "detail": "price=150.0, income=30.0, expenses=2, sliders=3"
+ }
+}

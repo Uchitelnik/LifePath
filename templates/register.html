@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Register — LifePath{% endblock %}
+{% block main_class %}container-auth{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+    <section class="auth-hero">
+        <div class="hero-inner">
+            <h1>One nickname. Zero personal data.</h1>
+            <p class="hero-sub">
+                Create an account in five seconds — we never ask for your
+                email, phone or real name. Your data stays yours.
+            </p>
+            <ul class="hero-points">
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
+                    Passwords are stored as secure hashes, never in plain text
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
+                    Keep several goals and switch between them any time
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
+                    Come back next week and update your progress
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="auth-card">
+        <h1>Create your LifePath account</h1>
+        <p class="subtitle">Pick a nickname and password. That's all we need.</p>
+
+        <form method="POST" action="{{ url_for('register') }}" novalidate>
+            <div class="form-group">
+                <label for="username">Nickname</label>
+                <div class="input-wrap">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>
+                    </svg>
+                    <input type="text" id="username" name="username" required
+                        autocomplete="username" placeholder="e.g. alex_2010">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                    </svg>
+                    <input type="password" id="password" name="password" required
+                        minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+                    <button type="button" class="toggle-pass" data-target="password" aria-label="Show password">
+                        <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3l18 18"/><path d="M10.6 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.4 17.4 0 0 1-3.2 4M6.6 6.7C3.9 8.7 2 12 2 12s3.5 7 10 7c1.4 0 2.7-.3 3.9-.7"/>
+                            <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="hint" id="passHint">At least 6 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm password</label>
+                <div class="input-wrap">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>
+                    </svg>
+                    <input type="password" id="confirm_password" name="confirm_password" required
+                        minlength="6" autocomplete="new-password" placeholder="Repeat your password">
+                </div>
+                <div class="hint" id="matchHint">Both passwords must match</div>
+            </div>
+
+            <button type="submit" class="btn btn-cta">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 13l4 4L19 7"/>
+                </svg>
+                Create account
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+        </p>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='auth.js') }}"></script>
+{% endblock %}

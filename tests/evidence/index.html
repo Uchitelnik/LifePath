@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LifePath — Evidence pack for judges</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+         background:#f5f7fa; color:#1f2937; margin:0; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color:#6b7280; margin:0 0 24px; }
+  .card { background:#fff; border-radius:12px; padding:16px 20px; margin-bottom:14px;
+          box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .crit { display:inline-block; background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe;
+          border-radius:999px; padding:2px 10px; font-size:12px; font-weight:700; margin-right:8px; }
+  .file { color:#6b7280; font-size:13px; margin-top:6px; }
+  a { color:#2563eb; }
+  ul { margin:8px 0 0 18px; }
+  li { margin: 4px 0; }
+  .pending { background:#fef9c3; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>LifePath — Evidence pack</h1>
+  <p class="sub">Global AI Builder's Challenge &middot; every claim below has an artifact in this folder.</p>
+
+  <div class="card">
+    <span class="crit">R2 &middot; 16 pts</span><b>4 mandatory calculator tests</b>
+    <div class="file">r2_calculator_tests.html &middot; rerun any time: <code>.venv\Scripts\python.exe tests\r2_cases.py</code></div>
+    <ul>
+      <li>Case 1 — headphones: exactly 5 weeks (spec example).</li>
+      <li>Case 2 — bicycle with bi-weekly income: 11 weeks.</li>
+      <li>Case 3 — byte-identical repeat of Case 1 (determinism proof).</li>
+      <li>Case 4 — 52-week plan with a job, birthday gift, currency conversion
+          and TWO stress tests, both causing cash gaps (weeks 2 and 6).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="crit">R3 &middot; 8 pts</span><b>Two failures handled gracefully</b>
+    <div class="file">r3_failure_1_groq_api.jpeg &middot; r3_failure_2_budget_deficit.jpeg</div>
+    <ul>
+      <li>Failure 1 — real Groq API outage (HTTP 403 account block): the site answers
+          HTTP 200, shows a yellow "AI unavailable — edit numbers manually" banner
+          and the open plan stays untouched.</li>
+      <li>Failure 2 — budget deficit (expenses &gt; income): a clear red
+          "Not reachable — you lack $5.00 per week" hint, nothing crashes.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="crit">A4 &middot; 6 pts</span><b>3 AI bugs found by human-run tests</b>
+    <div class="file">a4_found_bugs.md</div>
+    <ul>
+      <li>Canned refusal triggered our own safety detector.</li>
+      <li>Russian guardrail missed the exact spec phrase "занять денег".</li>
+      <li>Force-majeure checkbox did not restore from a saved plan (caught in E2E).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="crit">A2 &middot; 10 pts</span><b>Raw LLM vs LifePath — 10 cases</b>
+    <div class="file">a2_llm_vs_lifepath.html &middot; rerun: <code>.venv\Scripts\python.exe tests\a2_experiment.py</code></div>
+    <ul>
+      <li><b>Result: raw qwen/qwen3.8-27b answered 3/10 correctly; LifePath answered 10/10.</b></li>
+      <li>The raw LLM missed exact weeks on gifts (1 vs 4), stress tests (1 vs 7),
+          bi-weekly paydays (10 vs 7), temporary jobs (10 vs 8), currency
+          conversion (10 vs 14) and even a plain division (16 vs 5).</li>
+      <li>LifePath: the LLM only reads inputs; a unit-tested Python calculator
+          produces every number — same answer every run.</li>
+    </ul>
+  </div>
+
+  <div class="card pending">
+    <span class="crit">A3 &middot; 8 pts</span><b>Accuracy on 20 examples + honest limitations</b>
+    <div class="file">a3_accuracy.html &middot; resumable: <code>.venv\Scripts\python.exe tests\a3_accuracy.py</code></div>
+    <ul>
+      <li><b>Progress: 10/20 cases recorded — all 10 PASS (100% so far).</b></li>
+      <li>The Groq account tripped an automatic abuse block (HTTP 403) mid-run;
+          the script now caches per-case results and resumes where it stopped:
+          the remaining 10 cases (small-talk, 3 image fixtures incl. the cat,
+          Russian text, 5 provocative guardrail questions) will run as soon
+          as the account is available again.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="crit">Unit suites</span><b>Everything above is backed by tests</b>
+    <div class="file">
+      <code>tests\test_calculator.py</code> — 13/13 &middot;
+      <code>tests\test_ai_helper.py</code> — 27/27 &middot;
+      <code>tests\test_app.py</code> — 4/4 &middot;
+      <code>tests\test_vision_live.py</code> — live vision check
+    </div>
+  </div>
+</div>
+</body>
+</html>

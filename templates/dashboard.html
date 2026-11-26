@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — LifePath{% endblock %}
+{% block header_class %}container-wide{% endblock %}
+{% block main_class %}container-wide{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <main class="dash-main">
+
+        <!-- Block 1: input (screenshot / receipts / short text) -->
+        <section class="card" id="block-input">
+            <h2 class="card-title"><span class="step-chip">1</span>Tell us about your goal</h2>
+
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="userText">Short text (optional)</label>
+                    <textarea id="userText" rows="3"
+                        placeholder="e.g. I get $25 a week, spend $5 on snacks. I want headphones for $120."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="fileInput">Product screenshot / receipts (up to 3)</label>
+                    <label class="file-drop" for="fileInput">
+                        <span class="file-drop-icon">&#128193;</span>
+                        <b>Click to choose images</b>
+                        <span class="muted">PNG, JPG, WEBP or GIF &middot; max 4 MB each</span>
+                    </label>
+                    <input type="file" id="fileInput" class="file-input" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+                    <div class="file-preview" id="filePreview"></div>
+                    <p class="privacy-note">Don't upload photos with card numbers, addresses or your last name.</p>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-cta btn-big" id="analyzeBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z"/>
+                    <path d="M19 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/>
+                </svg>
+                Analyze with AI
+            </button>
+            <p class="powered">Vision model <b>qwen/qwen3.8-27b</b> (Groq) only <i>reads</i> your images &mdash;
+                every number on the chart is computed by our own Python calculator.</p>
+            <div class="banner-area" id="analyzeBanner"></div>
+        </section>
+
+        <!-- Block 2: big chart + goal headline -->
+        <section class="card" id="block-result">
+            <h2 class="card-title"><span class="step-chip">2</span>Your savings plan</h2>
+
+            <div class="goal-edit">
+                <div class="form-group goal-name">
+                    <label for="goalName">Goal</label>
+                    <input type="text" id="goalName" value="My dream purchase">
+                </div>
+                <div class="form-group goal-price">
+                    <label for="goalPrice">Price ($)</label>
+                    <input type="number" id="goalPrice" min="0" step="1" value="100">
+                </div>
+                <div class="form-group goal-saved">
+                    <label for="startBalance">Already saved ($)</label>
+                    <input type="number" id="startBalance" min="0" step="1" value="0">
+                </div>
+            </div>
+
+            <div class="headline" id="headline">Set your goal and numbers below</div>
+            <div class="subline" id="subline"></div>
+            <div class="chart-wrap"><canvas id="chart"></canvas></div>
+            <div class="chart-legend">
+                <span class="legend-item"><i class="swatch swatch-a"></i>Plan A — as-is</span>
+                <span class="legend-item"><i class="swatch swatch-b"></i>Plan B — with your sliders</span>
+                <span class="legend-item"><i class="swatch swatch-goal"></i>Goal price</span>
+                <span class="legend-item"><i class="swatch swatch-stress"></i>Force majeure</span>
+            </div>
+        </section>
+
+        <!-- Block 3: editable numbers + sliders + stress test -->
+        <section class="card" id="block-numbers">
+            <h2 class="card-title"><span class="step-chip">3</span>Where the numbers come from</h2>
+
+            <div class="block3-grid">
+                <div class="numbers-left">
+                    <table class="numbers-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th class="col-amount">Per week ($)</th>
+                                <th>Source</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="numbersBody"></tbody>
+                    </table>
+                    <button type="button" class="btn btn-secondary" id="addExpenseBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Add expense
+                    </button>
+                </div>
+
+                <div class="adjust-right">
+                    <h3 class="sub-title">Saving sliders</h3>
+                    <div id="slidersBox"></div>
+
+                    <h3 class="sub-title">Force majeure</h3>
+                    <div class="stress-row">
+                        <label class="switch">
+                            <input type="checkbox" id="stressEnabled">
+                            <span class="slider-switch"></span>
+                        </label>
+                        <span class="stress-label">Something breaks:</span>
+                        <div class="form-group inline">
+                            <label for="stressAmount">Amount ($)</label>
+                            <input type="number" id="stressAmount" min="0" step="1" value="40">
+                        </div>
+                        <div class="form-group inline">
+                            <label for="stressWeek">Week</label>
+                            <input type="number" id="stressWeek" min="1" max="156" step="1" value="3">
+                        </div>
+                    </div>
+
+                    <div class="save-row">
+                        <div class="form-group inline grow">
+                            <label for="planTitle">Plan title</label>
+                            <input type="text" id="planTitle" placeholder="e.g. Headphones">
+                        </div>
+                        <button type="button" class="btn btn-primary" id="savePlanBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                                <path d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Save plan
+                        </button>
+                    </div>
+                    <div class="banner-area" id="planBanner"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Side list: saved plans -->
+    <aside class="dash-side">
+        <div class="card">
+            <h2 class="card-title small-title">Saved plans</h2>
+            <ul class="plan-list" id="planList">
+                <li class="muted">No saved plans yet.</li>
+            </ul>
+        </div>
+        <div class="card tip-card">
+            <h2 class="card-title small-title">How it works</h2>
+            <p class="muted small">Plan A (dashed) shows your current pace.
+            Move the sliders or add a force-majeure to build Plan B (solid).
+            Every number is calculated by our own Python calculator — the AI
+            only reads your screenshots.</p>
+        </div>
+    </aside>
+</div>
+
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
