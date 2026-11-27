@@ -36,3 +36,6 @@ promo/frames2/
 promo/tts.ps1
 promo/lifepath_promo.mp4
 
+# Devpost gallery upload archive (built from promo/shots + tests/evidence)
+Devpost_Gallery.zip
+
