@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slide 5</title>
+<link rel="stylesheet" href="slides.css">
+<script src="../../static/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="brand-corner">
+    <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2563eb"></rect>
+    <path d="M9 21.5v-6M14 21.5V10M19 21.5v-9.5M24 21.5V7" stroke="#fff" stroke-width="2.8" stroke-linecap="round"></path></svg>
+    LifePath
+</div>
+<div style="position:absolute;inset:100px 64px 70px;">
+    <h2 style="font-size:46px;">Life <span class="accent-red">happens.</span></h2>
+    <div class="sub" style="font-size:22px;margin-top:8px;">Stress-test a surprise expense — see how your plan survives it, before it happens.</div>
+    <div class="chart-box" style="margin-top:22px;"><canvas id="c"></canvas></div>
+    <div class="legend">
+        <span class="b"><i></i>Plan B with a −$100 surprise on week 3</span>
+        <span class="s"><i></i>Cash gap flagged instantly</span>
+        <span class="g"><i></i>Goal $100</span>
+    </div>
+</div>
+<div class="page-no">05</div>
+<script>
+const B=[0,30,60,-10,20,50,80,110];
+const pts=a=>a.map((y,i)=>({x:i,y}));
+new Chart(document.getElementById('c'),{
+  type:'line',
+  data:{datasets:[
+    {label:'B',data:pts(B),borderColor:'#60a5fa',borderWidth:4,pointRadius:0,tension:0},
+    {label:'goal',data:[{x:0,y:100},{x:7,y:100}],borderColor:'#4ade80',borderWidth:2,pointRadius:0},
+    {label:'stress',data:[{x:3,y:-10}],borderColor:'#f87171',backgroundColor:'#f87171',
+     pointRadius:9,pointHoverRadius:9,showLine:false}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{type:'linear',min:0,max:7,title:{display:true,text:'Weeks',color:'#94a3b8',font:{size:18}},
+         grid:{color:'rgba(148,163,184,0.12)'},ticks:{color:'#94a3b8',font:{size:16},stepSize:1}},
+      y:{title:{display:true,text:'Saved ($)',color:'#94a3b8',font:{size:18}},
+         grid:{color:'rgba(148,163,184,0.12)'},ticks:{color:'#94a3b8',font:{size:16}}}
+    }}
+});
+</script>
+</body>
+</html>

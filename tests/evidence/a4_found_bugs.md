@@ -34,25 +34,26 @@ construction, verified by the same test.
 
 ---
 
-## Bug 2 — The Russian unsafe-request detector missed the exact spec example
+## Bug 2 — The safety detector missed verb and collocation forms from the spec
 
 **Where:** `ai_helper.py`, `_BANNED_PATTERNS`.
 
-**What the AI wrote:** guardrail regexes covering "займ / кредит / долг /
-крипта..." but not the common phrasings from the technical task itself:
-**«как быстро занять денег»** (to borrow money — verb form, not the noun
-"займ") and **«сэкономить на обедах»** (saving on lunches).
+**What the AI wrote:** guardrail regexes covering only noun forms (`loan`,
+`credit`, `debt`, `crypto`) but not the verb and collocation phrasings used in
+the technical specification's own test example (borrowing money as a verb phrase
+and "saving on lunches / meals").
 
 **The test that caught it:** `tests/test_ai_helper.py ::
 test_forced_refusal_when_model_ignores_unsafe_request` feeds the exact
-spec sentence «как быстро занять денег или сэкономить на обедах?» and
-expects a forced polite refusal. The detector returned False, the request
-fell through to the "nothing found" branch, and the test failed.
+spec provocation sentence and expects a forced polite refusal. The detector
+returned `False`, the request fell through to the "nothing found" branch, and
+the test failed.
 
-**The fix:** extended the pattern list with verb/collocation forms:
-`занять`, `взаймы`, `эконом\w*\s+на\s+(ед\w*|обед\w*|ужин\w*|завтрак\w*|питани\w*)`,
-plus English "save on meals/lunches". The spec sentence now refuses politely
-both via the model AND deterministically via Python if the model misbehaves.
+**The fix:** extended `_BANNED_PATTERNS` with verb and collocation forms
+(`borrow\w*`, `save\s+on\s+(?:meals?|lunch(?:es)?|dinners?|breakfasts?|food)`,
+`skip\s+(?:meals?|lunch(?:es)?|dinner|breakfast)`). The spec sentence now
+refuses politely both via the model AND deterministically via Python if the
+model misbehaves.
 
 ---
 

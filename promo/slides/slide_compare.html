@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slide compare</title>
+<link rel="stylesheet" href="slides.css">
+<style>
+.cmp { position:absolute; inset:170px 64px 90px; display:flex; flex-direction:column; gap:16px; }
+.cmp-row {
+    display:grid; grid-template-columns: 250px 1fr; align-items:center; gap:24px;
+    background:rgba(255,255,255,0.04); border:1px solid rgba(148,163,184,0.2);
+    border-radius:16px; padding:18px 26px;
+}
+.cmp-row .tool { font-size:24px; font-weight:800; color:#cbd5e1; }
+.cmp-row .how { font-size:21px; color:#94a3b8; }
+.cmp-row .how b { color:#f87171; font-weight:700; }
+.cmp-row.life {
+    background:rgba(74,222,128,0.08); border:1.5px solid rgba(74,222,128,0.55);
+    box-shadow:0 0 40px rgba(74,222,128,0.15);
+}
+.cmp-row.life .tool { color:#4ade80; }
+.cmp-row.life .how { color:#d1fae5; }
+.cmp-row.life .how b { color:#4ade80; }
+.cmp-head { position:absolute; top:96px; left:64px; right:64px; }
+.cmp-foot { position:absolute; bottom:34px; left:64px; right:64px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="brand-corner">
+    <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2563eb"></rect>
+    <path d="M9 21.5v-6M14 21.5V10M19 21.5v-9.5M24 21.5V7" stroke="#fff" stroke-width="2.8" stroke-linecap="round"></path></svg>
+    LifePath
+</div>
+<div class="cmp-head">
+    <h2 style="font-size:46px;">Why LifePath is <span class="accent-green">easier</span></h2>
+    <div class="sub" style="font-size:22px;margin-top:6px;">How your numbers get in — and what you have to share:</div>
+</div>
+<div class="cmp">
+    <div class="cmp-row">
+        <div class="tool">Bankaroo</div>
+        <div class="how">A parent sets it up, then you <b>enter chores &amp; allowance by hand</b></div>
+    </div>
+    <div class="cmp-row">
+        <div class="tool">Cleo</div>
+        <div class="how">You must <b>connect your real bank account</b></div>
+    </div>
+    <div class="cmp-row">
+        <div class="tool">Mydoh calculator</div>
+        <div class="how">You <b>type every number</b> — goal, price, weekly amount</div>
+    </div>
+    <div class="cmp-row life">
+        <div class="tool">&#10003; LifePath</div>
+        <div class="how"><b>Snap a screenshot — the AI reads it for you.</b> Just a nickname.</div>
+    </div>
+</div>
+<div class="cmp-foot">
+    <span class="badge badge-green">No typing &nbsp;&middot;&nbsp; No bank access &nbsp;&middot;&nbsp; No personal data</span>
+</div>
+<div class="page-no">08</div>
+</body>
+</html>

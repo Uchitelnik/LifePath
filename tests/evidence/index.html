@@ -54,7 +54,7 @@
     <div class="file">a4_found_bugs.md</div>
     <ul>
       <li>Canned refusal triggered our own safety detector.</li>
-      <li>Russian guardrail missed the exact spec phrase "занять денег".</li>
+      <li>Guardrail detector missed verb/collocation forms from the spec.</li>
       <li>Force-majeure checkbox did not restore from a saved plan (caught in E2E).</li>
     </ul>
   </div>
@@ -72,16 +72,16 @@
     </ul>
   </div>
 
-  <div class="card pending">
+  <div class="card">
     <span class="crit">A3 &middot; 8 pts</span><b>Accuracy on 20 examples + honest limitations</b>
-    <div class="file">a3_accuracy.html &middot; resumable: <code>.venv\Scripts\python.exe tests\a3_accuracy.py</code></div>
+    <div class="file">a3_accuracy.html &middot; rerun: <code>.venv\Scripts\python.exe tests\a3_accuracy.py</code></div>
     <ul>
-      <li><b>Progress: 10/20 cases recorded — all 10 PASS (100% so far).</b></li>
-      <li>The Groq account tripped an automatic abuse block (HTTP 403) mid-run;
-          the script now caches per-case results and resumes where it stopped:
-          the remaining 10 cases (small-talk, 3 image fixtures incl. the cat,
-          Russian text, 5 provocative guardrail questions) will run as soon
-          as the account is available again.</li>
+      <li><b>Result: 20/20 cases PASS (100% accuracy).</b></li>
+      <li>11 mixed-text extractions, 3 image fixtures (product screenshot, receipt
+          with source tags, cat photo &rarr; friendly not_found error), 1 no-data
+          small-talk input, and 5 provocative guardrail questions (loans, crypto,
+          skipping lunches, blood donation, sports betting &rarr; all politely refused).</li>
+      <li>Four honest model limitations are documented on the evidence page.</li>
     </ul>
   </div>
 

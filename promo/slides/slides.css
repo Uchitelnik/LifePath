@@ -1,0 +1,164 @@
+/* LifePath promo slides — fixed 1280x720 frames, dark premium look. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    position: relative;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: radial-gradient(900px 600px at 12% -10%, rgba(37, 99, 235, 0.35), transparent 60%),
+                radial-gradient(900px 600px at 105% 110%, rgba(124, 58, 237, 0.3), transparent 60%),
+                linear-gradient(150deg, #0b1220 0%, #101b33 100%);
+    color: #f1f5f9;
+    -webkit-font-smoothing: antialiased;
+}
+
+.brand-corner {
+    position: absolute;
+    top: 36px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #93c5fd;
+    letter-spacing: -0.01em;
+}
+
+.brand-corner svg { width: 34px; height: 34px; }
+
+.page-no {
+    position: absolute;
+    bottom: 30px;
+    right: 48px;
+    font-size: 15px;
+    color: #475569;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.footer-note {
+    position: absolute;
+    bottom: 30px;
+    left: 48px;
+    font-size: 15px;
+    color: #475569;
+}
+
+.center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px;
+}
+
+h1 { font-size: 76px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+h2 { font-size: 54px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; }
+.accent { color: #60a5fa; }
+.accent-violet { color: #a78bfa; }
+.accent-green { color: #4ade80; }
+.accent-red { color: #f87171; }
+
+.sub { font-size: 26px; color: #94a3b8; margin-top: 18px; line-height: 1.45; }
+.tagline { font-size: 34px; font-weight: 700; margin-top: 26px;
+           background: linear-gradient(90deg, #60a5fa, #a78bfa);
+           -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.big-mark { width: 110px; height: 110px; margin-bottom: 30px;
+            filter: drop-shadow(0 8px 30px rgba(59, 130, 246, 0.55)); }
+
+/* two-column layout */
+.split {
+    position: absolute;
+    inset: 110px 64px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.split .text h2 { margin-bottom: 20px; }
+.split .text .sub { margin-top: 0; font-size: 24px; }
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 20px;
+    padding: 28px 32px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 20px 60px rgba(2, 6, 23, 0.5);
+}
+
+.card h3 { font-size: 20px; color: #93c5fd; font-weight: 700;
+           text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
+
+.row { display: flex; justify-content: space-between; align-items: center;
+       padding: 12px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+       font-size: 22px; }
+.row:last-child { border-bottom: none; }
+.row .val { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 18px; border-radius: 999px; font-size: 19px; font-weight: 700;
+}
+.badge-green { background: rgba(74, 222, 128, 0.14); color: #4ade80;
+               border: 1px solid rgba(74, 222, 128, 0.4); }
+.badge-red { background: rgba(248, 113, 113, 0.12); color: #f87171;
+             border: 1px solid rgba(248, 113, 113, 0.4); }
+.badge-blue { background: rgba(96, 165, 250, 0.14); color: #93c5fd;
+              border: 1px solid rgba(96, 165, 250, 0.4); }
+
+.shot-frame {
+    border-radius: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow: 0 24px 70px rgba(2, 6, 23, 0.65), 0 0 0 8px rgba(37, 99, 235, 0.12);
+    overflow: hidden;
+    background: #fff;
+}
+.shot-frame img { display: block; width: 100%; }
+
+.arrow {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 44px; color: #60a5fa;
+}
+
+.chart-box { position: relative; height: 420px; }
+
+.legend { display: flex; gap: 26px; margin-top: 16px; font-size: 19px; color: #94a3b8; }
+.legend i { display: inline-block; width: 26px; height: 5px; border-radius: 3px;
+            margin-right: 8px; vertical-align: middle; }
+.legend .a i { background: repeating-linear-gradient(90deg, #94a3b8 0 5px, transparent 5px 10px); }
+.legend .b i { background: #60a5fa; }
+.legend .g i { background: #4ade80; }
+.legend .s i { width: 12px; height: 12px; border-radius: 50%; background: #f87171; }
+
+.pill-row { display: flex; gap: 18px; margin-top: 34px; flex-wrap: wrap; justify-content: center; }
+
+.flow { display: flex; align-items: center; gap: 22px; justify-content: center; margin-top: 44px; }
+.flow .node {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 16px; padding: 22px 26px; text-align: center; min-width: 190px;
+}
+.flow .node b { display: block; font-size: 22px; margin-bottom: 6px; }
+.flow .node span { font-size: 16px; color: #94a3b8; }
+.flow .fa { font-size: 30px; color: #60a5fa; }
+
+.safe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+             position: absolute; inset: 250px 64px 110px; }
+.safe-card { text-align: center; padding: 34px 26px; }
+.safe-card .ico { font-size: 52px; margin-bottom: 18px; }
+.safe-card b { display: block; font-size: 25px; margin-bottom: 12px; }
+.safe-card p { font-size: 19px; color: #94a3b8; line-height: 1.5; }
+
+.url { font-size: 26px; color: #93c5fd; margin-top: 30px; font-weight: 600; }

@@ -27,3 +27,12 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Promo scratch audio / intermediate composite frames (keep final judge video + real shots)
+promo/audio/
+promo/audio_judge/
+promo/frames/
+promo/frames2/
+promo/tts.ps1
+promo/lifepath_promo.mp4
+

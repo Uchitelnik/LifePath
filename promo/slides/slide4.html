@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slide 4</title>
+<link rel="stylesheet" href="slides.css">
+<script src="../../static/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="brand-corner">
+    <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2563eb"></rect>
+    <path d="M9 21.5v-6M14 21.5V10M19 21.5v-9.5M24 21.5V7" stroke="#fff" stroke-width="2.8" stroke-linecap="round"></path></svg>
+    LifePath
+</div>
+<div style="position:absolute;inset:100px 64px 70px;">
+    <h2 style="font-size:46px;">Two plans. <span class="accent">One dream.</span></h2>
+    <div class="sub" style="font-size:22px;margin-top:8px;">Move the sliders — Plan B shows how much faster you get there.</div>
+    <div class="chart-box" style="margin-top:22px;"><canvas id="c"></canvas></div>
+    <div class="legend">
+        <span class="a"><i></i>Plan A — as-is (5 weeks)</span>
+        <span class="b"><i></i>Plan B — with sliders (4 weeks)</span>
+        <span class="g"><i></i>Goal $100</span>
+    </div>
+</div>
+<div class="page-no">04</div>
+<script>
+const A=[0,20,40,60,80,100], B=[0,30,60,90,120];
+const pts=a=>a.map((y,i)=>({x:i,y}));
+new Chart(document.getElementById('c'),{
+  type:'line',
+  data:{datasets:[
+    {label:'A',data:pts(A),borderColor:'#94a3b8',borderDash:[7,7],borderWidth:3,pointRadius:0,tension:0},
+    {label:'B',data:pts(B),borderColor:'#60a5fa',borderWidth:4,pointRadius:0,tension:0},
+    {label:'goal',data:[{x:0,y:100},{x:5,y:100}],borderColor:'#4ade80',borderWidth:2,pointRadius:0}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{type:'linear',min:0,max:5,title:{display:true,text:'Weeks',color:'#94a3b8',font:{size:18}},
+         grid:{color:'rgba(148,163,184,0.12)'},ticks:{color:'#94a3b8',font:{size:16},stepSize:1}},
+      y:{title:{display:true,text:'Saved ($)',color:'#94a3b8',font:{size:18}},
+         grid:{color:'rgba(148,163,184,0.12)'},ticks:{color:'#94a3b8',font:{size:16}}}
+    }}
+});
+</script>
+</body>
+</html>
